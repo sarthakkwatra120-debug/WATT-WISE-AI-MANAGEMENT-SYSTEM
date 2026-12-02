@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WattWise AI | Smart Classroom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="logo">W<span>✳</span></div><div><b>WattWise <i>AI</i></b><small>SMART CAMPUS SYSTEM</small></div></div>
+    <div class="campus"><span class="campus-dot"></span><div><small>INSTITUTION</small><b>Bennett University</b></div><span class="down">⌄</span></div>
+    <div class="nav-label">MONITORING</div>
+    <button class="nav active"><span>▦</span> Classroom overview</button>
+    <button class="nav" id="zonesNav"><span>⌂</span> Campus zones</button>
+    <button class="nav" id="insightsNav"><span>✧</span> AI energy insights</button>
+    <button class="nav" id="alertsNav"><span>♧</span> Alerts <em id="alertBadge">1</em></button>
+    <div class="side-bottom">
+      <div class="side-tip"><span>✳</span><b>Energy saved<br>starts with awareness.</b><p>WattWise monitors room occupancy and helps avoid unnecessary energy use.</p></div>
+      <div class="user"><div class="user-icon">WW</div><div><b>Project Demo</b><small>Prototype workspace</small></div></div>
+    </div>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <button class="hamb" id="hamb">☰</button>
+      <div class="crumb">Smart Campus <span>/</span> <b>Classroom overview</b></div>
+      <div class="top-right"><span class="prototype"><i></i> PROTOTYPE MODE</span><span class="avatar">WW</span></div>
+    </header>
+
+    <div class="content">
+      <div class="heading">
+        <div><div class="eyebrow">BENNETT UNIVERSITY <span class="pulse"></span> SIMULATED LIVE VIEW</div><h1>Smart classroom monitoring</h1><p>See how WattWise detects room occupancy and manages electricity automatically.</p></div>
+        <button class="outline-btn" id="resetBtn">↻ Reset demo</button>
+      </div>
+
+      <div class="notice"><b>ⓘ Prototype demonstration</b><span>Camera, occupancy sensing and electrical controls are simulated. No real camera, sensor or campus device is connected.</span></div>
+
+      <section class="stats">
+        <article class="stat"><div class="stat-label">ROOM OCCUPANCY <span class="icon green">♙</span></div><div class="stat-value"><strong id="occupancyNum">24</strong><small>/ 30 students</small></div><div class="stat-foot"><span class="tag good" id="occupancyTag">● Occupied</span><span id="occupancySub">People detected</span></div></article>
+        <article class="stat"><div class="stat-label">ROOM STATUS <span class="icon blue">⌖</span></div><div class="stat-value"><strong id="roomStatus">IN USE</strong></div><div class="stat-foot"><span class="tag good" id="roomTag">● Active</span><span>Classroom A-204</span></div></article>
+        <article class="stat"><div class="stat-label">CURRENT POWER LOAD <span class="icon amber">ϟ</span></div><div class="stat-value"><strong id="powerLoad">4.8</strong><small>kW</small></div><div class="stat-foot"><span class="tag neutral">Demo estimate</span><span>Lights + fans + AC</span></div></article>
+        <article class="stat"><div class="stat-label">ENERGY SAVED TODAY <span class="icon mint">↗</span></div><div class="stat-value"><strong id="savedEnergy">2.4</strong><small>kWh</small></div><div class="stat-foot"><span class="tag good">↑ Saving</span><span>Illustrative calculation</span></div></article>
+      </section>
+
+      <section class="main-grid">
+        <article class="panel room-panel">
+          <div class="panel-head"><div><h2>Classroom A-204 · Occupancy view</h2><p>Simulated room view with person-detection indicators</p></div><span class="scan"><i></i> SCANNING</span></div>
+          <div class="room-scene" id="roomScene">
+            <div class="scene-top"><span>CAM 01 · SIMULATED SENSOR FEED</span><span id="sceneTime">13:10:00</span></div>
+            <div class="window"></div><div class="board"><span>BENNETT UNIVERSITY</span><b>SMART LEARNING SPACE</b></div>
+            <div class="ceiling-light l1"></div><div class="ceiling-light l2"></div><div class="ceiling-light l3"></div>
+            <div class="desk-row row1"><div class="desk"></div><div class="desk"></div><div class="desk"></div><div class="desk"></div></div>
+            <div class="desk-row row2"><div class="desk"></div><div class="desk"></div><div class="desk"></div><div class="desk"></div></div>
+            <div class="desk-row row3"><div class="desk"></div><div class="desk"></div><div class="desk"></div><div class="desk"></div></div>
+            <div class="people" id="people"></div>
+            <div class="scene-overlay" id="sceneOverlay"><div class="empty-symbol">⌕</div><b>NO OCCUPANTS DETECTED</b><span>Room appears to be empty</span></div>
+            <div class="scene-bottom"><span><i class="green-dot"></i> Occupancy sensor active</span><span id="detectedText">24 detection points</span></div>
+          </div>
+          <div class="room-caption"><span><b>Detection method</b> · Simulated motion / occupancy sensing</span><span>Last scan: <b id="lastScan">Just now</b></span></div>
+        </article>
+
+        <article class="panel control-panel">
+          <div class="panel-head"><div><h2>Smart energy controls</h2><p>Automated electrical equipment status</p></div><span class="auto-pill"><i></i> AUTO MODE</span></div>
+          <div class="control-status" id="controlStatus"><div class="status-check">✓</div><div><b>Room occupied</b><span>Equipment is running normally.</span></div></div>
+          <div class="device-list">
+            <div class="device"><div class="device-icon">☼</div><div class="device-info"><b>Ceiling lights</b><small>LED lighting · 12 units</small></div><label class="switch"><input type="checkbox" id="lights" checked><span></span></label><strong class="device-state" id="lightsState">ON</strong></div>
+            <div class="device"><div class="device-icon">✣</div><div class="device-info"><b>Ceiling fans</b><small>Ventilation · 6 units</small></div><label class="switch"><input type="checkbox" id="fans" checked><span></span></label><strong class="device-state" id="fansState">ON</strong></div>
+            <div class="device"><div class="device-icon">❄</div><div class="device-info"><b>Air conditioning</b><small>HVAC · 2 units</small></div><label class="switch"><input type="checkbox" id="ac" checked><span></span></label><strong class="device-state" id="acState">ON</strong></div>
+          </div>
+          <div class="automation"><div><b>Auto power-off rule</b><span>Switch off equipment when room stays empty for</span></div><select id="delaySelect"><option value="5">5 seconds (demo)</option><option value="10">10 seconds</option><option value="15">15 seconds</option></select></div>
+          <div class="countdown hidden" id="countdown"><span>EMPTY ROOM TIMER</span><b id="countdownValue">05s</b><small>Power-off will start if no one returns.</small></div>
+        </article>
+      </section>
+
+      <section class="lower-grid">
+        <article class="panel simulation-panel">
+          <div class="panel-head"><div><h2>Try the live simulation</h2><p>Change the room occupancy to demonstrate the automation.</p></div><span class="sim-label">INTERACTIVE DEMO</span></div>
+          <div class="sim-controls">
+            <div class="sim-copy"><b>Classroom occupancy</b><span id="simDescription">24 students are currently present in the room.</span></div>
+            <div class="sim-actions"><button class="secondary-btn" id="fewBtn">Few students</button><button class="secondary-btn danger-outline" id="emptyBtn">Everyone leaves ↗</button><button class="secondary-btn" id="returnBtn">Students return</button></div>
+          </div>
+          <div class="slider-wrap"><span>0</span><input type="range" min="0" max="30" value="24" id="occupancySlider"><span>30 students</span></div>
+          <div class="slider-value"><b id="sliderValue">24</b> <span>students present</span></div>
+        </article>
+        <article class="panel activity-panel">
+          <div class="panel-head"><div><h2>System activity</h2><p>Recent simulated events</p></div><button class="text-btn" id="clearLog">Clear log</button></div>
+          <div class="activity-list" id="activityList">
+            <div class="activity-item"><span class="activity-dot green-bg">✓</span><div><b>Occupancy detected</b><small>24 students detected in A-204</small></div><time>Now</time></div>
+            <div class="activity-item"><span class="activity-dot blue-bg">⌁</span><div><b>Energy controls active</b><small>Lights, fans and AC are ON</small></div><time>Now</time></div>
+            <div class="activity-item"><span class="activity-dot amber-bg">✧</span><div><b>System monitoring</b><small>Waiting for occupancy changes</small></div><time>Now</time></div>
+          </div>
+        </article>
+      </section>
+
+      <section class="process">
+        <div><span class="process-kicker">HOW WATTWISE WORKS</span><h2>From detection to energy saving</h2><p>A simple automation loop that reduces avoidable electricity use.</p></div>
+        <div class="steps">
+          <div class="step"><span>01</span><b>Monitor</b><small>Room sensor checks occupancy</small></div><i>→</i>
+          <div class="step"><span>02</span><b>Detect</b><small>System identifies empty room</small></div><i>→</i>
+          <div class="step"><span>03</span><b>Analyse</b><small>Empty-room timer starts</small></div><i>→</i>
+          <div class="step"><span>04</span><b>Automate</b><small>Lights, fans & AC switch off</small></div><i>→</i>
+          <div class="step"><span>05</span><b>Save energy</b><small>Unnecessary load is reduced</small></div>
+        </div>
+      </section>
+      <footer>WattWise AI · Smart Campus Energy Management System <span>Academic prototype · Bennett University</span></footer>
+    </div>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<script src="script.js"></script>
+</body></html>
